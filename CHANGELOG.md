@@ -13,7 +13,7 @@
 
 - 💫 `hoverColor` works on the loaders (`GLTF`, `OBJ`, `FBX`, `PCD`): the loaded model's materials are tinted while the pointer is over it and restored on pointer-out; `onPointerOver` and `onPointerOut` still fire
 - 🐞 `color`, `wireframe`, `opacity`, `transparent`, `side`, `depthWrite` and `depthTest` now reach a loaded FBX model (they targeted a `.scene` the loader never returns), an OBJ loaded without an MTL, and a PCD point cloud; `false` and `0` values are applied, and `side` takes the same `front` / `back` / `double` names as `Mesh` (`src/utils/modelMaterials.ts`, with tests)
-- 🧹 A loader no longer reloads its file on every parent re-render when a material prop is set: the material props are memoised on their values
+- 🧹 A loader no longer reloads its file on every parent re-render when a material prop is set: the material props are memoized on their values
 - 🧹 `FBX` advances its animation mixer with the frame delta `useFrame` already passes instead of its own `THREE.Clock`, which three.js r183+ deprecates and warns about on every construction
 
 # 2.0.6
