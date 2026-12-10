@@ -50,7 +50,7 @@ interface LoadOBJ {
   castShadow: boolean;
   receiveShadow: boolean;
   materialProps?: ModelMaterialProps;
-  isCancelled: () => boolean;
+  isCanceled: () => boolean;
   onLoad: (obj: THREE.Group) => void;
   onError: (error: unknown) => void;
 }
@@ -97,13 +97,13 @@ function addOBJ(
 }
 
 function loadOBJ(props: LoadOBJ): void {
-  const { group, objPath, objURL, isCancelled, onError } = props;
+  const { group, objPath, objURL, isCanceled, onError } = props;
   const loader = new OBJLoader();
   loader.setPath(objPath);
   loader.load(
     objURL,
     obj => {
-      if (isCancelled()) {
+      if (isCanceled()) {
         return;
       }
 
@@ -111,7 +111,7 @@ function loadOBJ(props: LoadOBJ): void {
     },
     undefined,
     error => {
-      if (isCancelled()) {
+      if (isCanceled()) {
         return;
       }
 
@@ -124,7 +124,7 @@ function loadOBJ(props: LoadOBJ): void {
   );
 }
 
-interface LoadOBJAndMTL extends Omit<LoadOBJ, 'isCancelled'> {
+interface LoadOBJAndMTL extends Omit<LoadOBJ, 'isCanceled'> {
   mtlPath?: string;
   mtlURL?: string;
   resourcePath?: string;
@@ -134,7 +134,7 @@ interface LoadOBJAndMTL extends Omit<LoadOBJ, 'isCancelled'> {
  * loadOBJAndMTL
  *
  * Loads the .obj (and its .mtl, when both mtlPath and mtlURL are given) into
- * the group and returns a cancel function. Once cancelled (the URL changed, or
+ * the group and returns a cancel function. Once canceled (the URL changed, or
  * the component unmounted), a load that completes or fails afterwards touches
  * nothing. A failed load of either file never throws: it is logged with the
  * URL, nothing is drawn, and onError is called once.
@@ -153,11 +153,11 @@ function loadOBJAndMTL({
   onLoad,
   onError,
 }: LoadOBJAndMTL): () => void {
-  let cancelled = false;
+  let canceled = false;
   const cancel = (): void => {
-    cancelled = true;
+    canceled = true;
   };
-  const isCancelled = (): boolean => cancelled;
+  const isCanceled = (): boolean => canceled;
 
   // No OBJ
   if (objURL == null) {
@@ -174,7 +174,7 @@ function loadOBJAndMTL({
     castShadow,
     receiveShadow,
     materialProps,
-    isCancelled,
+    isCanceled,
     onLoad,
     onError,
   };
@@ -195,7 +195,7 @@ function loadOBJAndMTL({
   mtlLoader.load(
     mtlURL,
     mtl => {
-      if (cancelled) {
+      if (canceled) {
         return;
       }
 
@@ -206,7 +206,7 @@ function loadOBJAndMTL({
       objLoader.load(
         objURL,
         obj => {
-          if (cancelled) {
+          if (canceled) {
             return;
           }
 
@@ -214,7 +214,7 @@ function loadOBJAndMTL({
         },
         undefined,
         error => {
-          if (cancelled) {
+          if (canceled) {
             return;
           }
 
@@ -228,7 +228,7 @@ function loadOBJAndMTL({
     },
     undefined,
     error => {
-      if (cancelled) {
+      if (canceled) {
         return;
       }
 
@@ -347,7 +347,7 @@ const OBJ: React.FunctionComponent<OBJProps> = function OBJ({
   }, []);
 
   // Material Props
-  // Memoised on the values, not on the props object, so a re-render (a hover,
+  // Memoized on the values, not on the props object, so a re-render (a hover,
   // a parent update) never restarts the load.
   const {
     color,

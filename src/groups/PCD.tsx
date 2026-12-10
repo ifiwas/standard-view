@@ -40,7 +40,7 @@ interface LoadPCDProps {
 /**
  * loadPCD
  *
- * Loads the file into the group and returns a cancel function. Once cancelled
+ * Loads the file into the group and returns a cancel function. Once canceled
  * (the URL changed, or the component unmounted), a load that completes or
  * fails afterwards touches nothing, so a slow earlier file never lands on top
  * of a newer one. A failed load never throws: it is logged with the URL,
@@ -55,9 +55,9 @@ function loadPCD({
   onLoad,
   onError,
 }: LoadPCDProps): () => void {
-  let cancelled = false;
+  let canceled = false;
   const cancel = (): void => {
-    cancelled = true;
+    canceled = true;
   };
 
   // No PCD
@@ -73,7 +73,7 @@ function loadPCD({
   pcdLoader.load(
     pcdURL,
     pcd => {
-      if (cancelled) {
+      if (canceled) {
         return;
       }
 
@@ -98,7 +98,7 @@ function loadPCD({
     },
     undefined,
     error => {
-      if (cancelled) {
+      if (canceled) {
         return;
       }
 
@@ -209,7 +209,7 @@ const PCD: React.FunctionComponent<PCDProps> = function PCD({
   }, []);
 
   // Material Props
-  // Memoised on the values, not on the props object, so a re-render (a hover,
+  // Memoized on the values, not on the props object, so a re-render (a hover,
   // a parent update) never restarts the load.
   const {
     color,
